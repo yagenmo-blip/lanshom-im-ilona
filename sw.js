@@ -1,5 +1,5 @@
 // מאפשר עבודה בלי אינטרנט. כשיש רשת, תמיד נטענת הגרסה החדשה.
-const CACHE = 'ilona-app-f24d3dd683', ENGINE = 'ilona-engine-1';
+const CACHE = 'ilona-app-302166c0f6', ENGINE = 'ilona-engine-1';
 const FILES = ['./', 'manifest.webmanifest', 'icons/icon-192.png', 'icons/icon-180.png', 'icons/icon-512.png'];
 self.addEventListener('install', (e) => e.waitUntil(caches.open(CACHE).then((c) => c.addAll(FILES.map((f) => new Request(f, { cache: 'reload' })))).then(() => self.skipWaiting())));
 self.addEventListener('activate', (e) => e.waitUntil(caches.keys().then((ks) => Promise.all(ks.filter((k) => k.startsWith('ilona-') && k !== CACHE && k !== ENGINE).map((k) => caches.delete(k)))).then(() => self.clients.claim())));
